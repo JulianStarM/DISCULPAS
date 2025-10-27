@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historia de Disculpas 💖</title>
+<style>
+  /* --- ESTILO GLOBAL --- */
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: "Comic Sans MS", cursive;
+    color: white;
+    background: linear-gradient(180deg,#020214 0%, #071029 60%);
+  }
+
+  /* --- CAPAS DE ESCENA --- */
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#ffffff 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: 0.06;
+  }
+
+  .twinkle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 2px 2px;
+    opacity: 0.1;
+    animation: twinkle 5s infinite ease-in-out alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.05; }
+    100% { opacity: 0.2; }
+  }
+
+  /* --- ESTRELLAS BRILLANTES REALES --- */
+  .sparkle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px 3px white;
+    opacity: 0;
+    animation: sparkleAnim 3s infinite ease-in-out;
+  }
+
+  @keyframes sparkleAnim {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.3); }
+  }
+
+  .moon {
+    position: absolute;
+    top: 8%;
+    right: 8%;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle at 30% 30%, #fff, #e8f1ff 15%, rgba(255,255,255,0.02) 40%);
+    filter: blur(10px);
+    opacity: 0.12;
+    border-radius: 50%;
+  }
+
+  .ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(180deg,#06111a 0%, #031018 100%);
+  }
+
+  .path {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40%;
+    height: 200px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 80px;
+  }
+
+  /* --- PERSONAJES --- */
+  .char {
+    position: absolute;
+    bottom: 180px;
+    width: 150px;
+    transition: all 2s ease-in-out;
+  }
+
+  #man { left: 15%; }
+  #woman { right: 15%; }
+
+  /* --- CORAZÓN --- */
+  #heart {
+    position: absolute;
+    font-size: 60px;
+    bottom: 280px;
+    left: 30%;
+    opacity: 0;
+    filter: drop-shadow(0 0 10px red);
+  }
+
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); filter: drop-shadow(0 0 10px red); }
+    50% { transform: scale(1.3); filter: drop-shadow(0 0 25px red); }
+  }
+
+  @keyframes floatHeart {
+    0% { transform: translate(0, 0); opacity: 0; }
+    10% { opacity: 1; }
+    50% { transform: translate(300px, -120px); opacity: 1; }
+    100% { transform: translate(600px, 0); opacity: 0; }
+  }
+
+  .heartBeat { animation: heartbeat 1s infinite; }
+  .heartFloat { animation: floatHeart 4s ease-in-out forwards; }
+
+  /* --- EFECTOS DE TEXTO --- */
+  @keyframes tremble1 { 0%,100%{transform:translate(0);} 50%{transform:translate(1px,-1px);} }
+  @keyframes tremble2 { 0%,100%{transform:translate(0);} 50%{transform:translate(2px,1px);} }
+  @keyframes tremble3 { 0%,100%{transform:translate(0);} 50%{transform:translate(-3px,2px);} }
+
+  @keyframes flicker { 0%,100%{opacity:1;} 50%{opacity:0.8;} }
+  @keyframes glow { 0%,100%{text-shadow:0 0 8px #ff8bd1;} 50%{text-shadow:0 0 20px #ff62c7;} }
+
+  @keyframes softFade { 0% {opacity:0;} 20% {opacity:0.3;} 100% {opacity:0.7;} }
+
+  /* --- CUADROS DE TEXTO --- */
+  .text-box { display: inline-block; padding: 15px 25px; border-radius: 20px; backdrop-filter: blur(8px); box-shadow: 0 0 10px rgba(255,182,255,0.2); }
+
+  .narrator-box { background: rgba(135,206,250,0.2); color: #e0f7ff; box-shadow: 0 0 15px rgba(135,206,250,0.3); }
+  .dialogue-box { background: rgba(255,105,180,0.25); color: #ffd6f0; box-shadow: 0 0 15px rgba(255,105,180,0.4); }
+  .thought-box { background: rgba(200,200,200,0.2); color: #f0f0f0; box-shadow: 0 0 10px rgba(200,200,200,0.3); }
+
+  /* --- TEXTOS PRINCIPALES --- */
+  #narratorText, #dialogueText, #thoughtText {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1s ease;
+    text-shadow: 2px 2px 4px #000;
+  }
+
+  #narratorText { top: 10%; font-size: 26px; }
+  #dialogueText { bottom: 80px; font-size: 24px; }
+  #thoughtText { bottom: 130px; font-size: 22px; font-style: italic; }
+
+  /* --- CLASES DE EFECTO --- */
+  .fade-in { opacity: 1 !important; }
+  .fade-out { opacity: 0 !important; }
+  .tremble-soft { animation: tremble1 1s infinite; }
+  .tremble-medium { animation: tremble2 1s infinite; }
+  .tremble-strong { animation: tremble3 1s infinite; }
+  .flicker { animation: flicker 1.5s infinite; }
+  .glow { animation: glow 2s infinite alternate; }
+  .thoughtFade { animation: softFade 3s ease-in-out forwards; opacity: 0.6; }
+
+  /* --- DESTELLOS --- */
+  #flash { position: absolute; width: 100%; height: 100%; background: white; top: 0; left: 0; opacity: 0; transition: opacity 0.2s ease; }
+
+  /* --- LLUVIA FINAL --- */
+  .rain { position: absolute; width: 2px; height: 10px; background: rgba(255,255,255,0.3); animation: rainFall 2s linear infinite; }
+  @keyframes rainFall { 0% { transform: translateY(0); opacity: 0.8; } 100% { transform: translateY(100vh); opacity: 0; } }
+
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="stars"></div>
+  <div class="twinkle"></div>
+  <div class="moon"></div>
+  <div class="ground"></div>
+  <div class="path"></div>
+
+  <!-- Estrellas brillantes dinámicas -->
+  <div id="sparkleLayer"></div>
+
+  <img id="man" class="char" src="https://res.cloudinary.com/dyrqu5qjz/image/upload/v1761505546/M1_jmiumt.png">
+  <img id="woman" class="char" src="https://res.cloudinary.com/dyrqu5qjz/image/upload/v1761505546/F1_g3agnl.png">
+
+  <div id="heart">❤️</div>
+
+  <div id="narratorText"></div>
+  <div id="dialogueText"></div>
+  <div id="thoughtText"></div>
+
+  <div id="flash"></div>
+
+  <audio id="bgm" src="https://res.cloudinary.com/dyrqu5qjz/video/upload/v1761532116/Ludovico-Einaudi-Nuvole-Bianche_kzfakp.mp3" type="audio/mpeg" autoplay loop></audio>
+</div>
+
+<script>
+const man = document.getElementById("man");
+const woman = document.getElementById("woman");
+const heart = document.getElementById("heart");
+const narrator = document.getElementById("narratorText");
+const dialogue = document.getElementById("dialogueText");
+const thought = document.getElementById("thoughtText");
+const flash = document.getElementById("flash");
+const stage = document.getElementById("stage");
+const bgm = document.getElementById("bgm");
+const sparkleLayer = document.getElementById("sparkleLayer");
+
+bgm.volume = 0.6;
+bgm.play().catch(() => { window.addEventListener("click", () => bgm.play(), { once: true }); });
+
+function wait(ms){ return new Promise(r=>setTimeout(r,ms)); }
+async function flashTransition(duration=200){ flash.style.opacity=1; await wait(duration); flash.style.opacity=0; }
+
+async function showText(el,text,duration=4000,effect="",type=""){
+  let boxClass = "text-box";
+  if(type==="narrator") boxClass+=" narrator-box";
+  else if(type==="dialogue") boxClass+=" dialogue-box";
+  else if(type==="thought") boxClass+=" thought-box";
+
+  el.innerHTML = `<div class="${boxClass} ${effect}">${text}</div>`;
+  el.className="fade-in";
+  await wait(duration);
+  el.className="fade-out";
+  await wait(800);
+  el.innerHTML="";
+  el.className="";
+}
+
+async function rainEffect(){
+  for(let i=0;i<40;i++){
+    const drop=document.createElement("div");
+    drop.classList.add("rain");
+    drop.style.left=Math.random()*100+"vw";
+    drop.style.animationDuration=(1+Math.random())+"s";
+    drop.style.animationDelay=Math.random()+"s";
+    stage.appendChild(drop);
+  }
+}
+
+/* --- NUEVO: CREAR ESTRELLAS BRILLANTES ALEATORIAS --- */
+function createSparkles(){
+  for(let i=0;i<70;i++){
+    const s=document.createElement("div");
+    s.classList.add("sparkle");
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.animationDelay=(Math.random()*5)+"s";
+    s.style.animationDuration=(2+Math.random()*3)+"s";
+    sparkleLayer.appendChild(s);
+  }
+}
+createSparkles();
+
+/* --- RUN STORY COMPLETO --- */
+async function runStory(){
+  await showText(narrator,"A veces cuesta dar un paso, pero cuando el corazón lo pide, no hay marcha atrás.",5000,"","narrator");
+  await showText(narrator,"A veces, un simple saludo puede abrir el camino hacia la reconciliación.",5000,"","narrator");
+  await showText(dialogue,"Hola… hacía tiempo que no te veía y me preguntaba cómo habías estado últimamente.",5000,"tremble-soft","dialogue");
+  await showText(dialogue,"Espero de verdad que estés bien y que tus días hayan sido tranquilos.",4000,"flicker","dialogue");
+
+  await flashTransition();
+  man.style.left="20%";
+  await showText(narrator,"Las palabras surgen con cautela, porque el corazón teme volver a fallar.",4000,"","narrator");
+  await showText(dialogue,"Me he dado cuenta de que, a veces, no supe cómo actuar o expresarme… y eso pudo no ser lo mejor.",5000,"glow","dialogue");
+  await showText(thought,"Pensando: ¿Podré transmitir lo que realmente siento?",4000,"thoughtFade","thought");
+
+  await flashTransition();
+  man.style.left="23%";
+  await showText(narrator,"Cuando el silencio se llena de pensamientos, el corazón empieza a hablar.",4000,"","narrator");
+  await showText(dialogue,"Estuve pensando estos días… y me di cuenta de que, en verdad, te aprecio mucho como para perderte.",5000,"glow flicker","dialogue");
+  await showText(thought,"Pensando: no quiero que malinterpretes mis palabras…",4000,"thoughtFade","thought");
+
+  await flashTransition();
+  man.style.left="26%";
+  await showText(narrator,"Los recuerdos nos muestran lo que podemos mejorar.",4000,"","narrator");
+  await showText(dialogue,"Recuerdo momentos en los que no estuve tan presente como debería… y lamento no haberlo hecho mejor.",5000,"glow","dialogue");
+  await showText(thought,"Pensando: ojalá puedas entender que nunca fue mi intención causarte malestar",4000,"thoughtFade","thought");
+
+  await flashTransition();
+  man.style.left="29%";
+  await showText(narrator,"El corazón duda, pero la sinceridad quiere salir.",4000,"","narrator");
+  await showText(dialogue,"No sé si será suficiente… ¿y si no me entiendes?",5000,"tremble-soft","dialogue");
+  await showText(thought,"Pensando: ¿Estará lista para escucharme sin juzgar?",4000,"thoughtFade","thought");
+
+  await flashTransition();
+  man.style.left="32%";
+  await showText(narrator,"A veces, solo hace falta armarse de valor.",4000,"","narrator");
+  await showText(dialogue,"Necesito decirlo: lo siento de verdad, de todo corazón, por no haber actuado mejor en su momento.",5000,"glow","dialogue");
+  await showText(thought,"Pensando: espero poder mejorar y estar más atento",4000,"thoughtFade","thought");
+
+  await flashTransition();
+  man.style.left="35%";
+  await showText(narrator,"El corazón se abre y habla con honestidad.",4000,"","narrator");
+  await showText(dialogue,"Sé que no puedo cambiar lo pasado, pero quiero aprender y estar más presente.",5000,"glow","dialogue");
+
+  await flashTransition();
+  man.style.left="38%";
+  await showText(narrator,"Cada palabra honesta pesa más que cualquier excusa.",4000,"","narrator");
+  await showText(dialogue,"Cada momento en que no supe cómo actuar me recuerda que debo cuidar lo que más valoro: nuestra relación y tu confianza.",5000,"glow","dialogue");
+
+  await flashTransition();
+  man.style.left="41%";
+  await showText(narrator,"Dar lo que más valoramos requiere sinceridad y ternura.",4000,"","narrator");
+  await showText(dialogue,"Este ‘lo siento’ no es solo un acto: es mi corazón entregándote mi arrepentimiento y mi deseo de hacerlo mejor.",5000,"glow","dialogue");
+
+  await flashTransition();
+  man.style.left="44%";
+  await showText(narrator,"A veces, solo un pequeño gesto puede abrir la puerta al entendimiento.",4000,"","narrator");
+  await showText(dialogue,"¿Podrías comprenderme? Solo me atrevo a preguntar porque realmente quiero mejorar y estar más atento.",5000,"tremble-soft","dialogue");
+  await showText(thought,"Pensando: ¿Me darás otra oportunidad para mostrar que puedo hacerlo mejor?",4000,"thoughtFade","thought");
+
+  await flashTransition();
+  man.style.left="46%";
+  await showText(narrator,"El silencio puede ser tan intenso como las palabras.",4000,"","narrator");
+  await showText(dialogue,"Solo espero tu mirada… y que puedas sentir que esto es sincero.",5000,"tremble-soft","dialogue");
+  await showText(thought,"Pensando: cada segundo de espera es un recordatorio de cuánto me importas",4000,"thoughtFade","thought");
+
+  await flashTransition();
+  man.style.left="42%";
+  woman.style.right="42%";
+  await showText(narrator,"Cuando la sinceridad toca el corazón, todo lo demás desaparece.",4000,"","narrator");
+  await showText(dialogue,"Tu mirada me dice que tal vez todo pueda volver a estar bien.",5000,"glow","dialogue");
+  await showText(thought,"Pensando: siento que podemos acercarnos más, paso a paso",4000,"thoughtFade","thought");
+
+  // ESCENA 11
+  await flashTransition();
+  man.style.left="42%";
+  await showText(narrator,"El silencio puede ser tan intenso como las palabras.",4000,"","narrator");
+  await showText(dialogue,"Solo espero tu mirada… y que puedas sentir que esto es sincero.",5000,"tremble-soft","dialogue");
+  await showText(thought,"Pensando: cada segundo de espera es un recordatorio de cuánto me importas",4000,"thoughtFade","thought");
+
+  // ESCENA 12
+  await flashTransition();
+  man.style.left="42%";
+  woman.style.right="42%";
+  await showText(narrator,"Cuando la sinceridad toca el corazón, todo lo demás desaparece.",4000,"","narrator");
+  await showText(dialogue,"Tu mirada me dice que tal vez todo pueda volver a estar bien.",5000,"glow","dialogue");
+  await showText(thought,"Pensando: siento que podemos acercarnos más, paso a paso",4000,"thoughtFade","thought");
+
+  // ESCENA 13
+  await flashTransition();
+   man.style.left="42%";
+  woman.style.right="42%";
+  await rainEffect();
+  await showText(narrator,"Y a veces, incluso cuando todo se dice con sinceridad, el futuro sigue siendo un misterio.",4000,"glow","narrator");
+  await showText(dialogue,"Solo queda esperar… y ver si nuestros caminos vuelven a cruzarse.",5000,"glow","dialogue");
+  await showText(thought,"Pensando: ¿será este el momento adecuado… o tendremos que esperar un poco más?",4000,"thoughtFade","thought");
+}
+
+runStory();
+</script>
+</body>
+</html>
